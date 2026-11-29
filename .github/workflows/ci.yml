@@ -15,9 +15,6 @@ concurrency:
 
 jobs:
   build:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     env:
       JEKYLL_IMG_NAME: jekyll-dev:latest
       JEKYLL_TAR_NAME: /tmp/jekyll-img.tar
@@ -72,8 +69,6 @@ jobs:
           podman run --rm --volume "$PWD:/srv" $JEKYLL_IMG_NAME \
             bundle exec jekyll build --baseurl "$JEKYLL_BASEURL"
 
-          # sudo chown -R $(id -u):$(id -g) ./_site/
-
       - name: Sanitize referrer policy
         run: |
           curl -OL https://github.com/altbdoor/clean-links/releases/latest/download/clean-links-linux.tgz
@@ -84,5 +79,12 @@ jobs:
         with:
           path: "./_site"
 
+  deploy:
+    needs: build
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-slim
+    steps:
       - uses: actions/deploy-pages@v5
         id: deployment
