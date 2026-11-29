@@ -5,7 +5,7 @@ description: |
   Some memes are haram.
 magomet2_info:
   size: 35.8
-  date: 2026-01-30
+  date: 2026-11-29
 ---
 
 <div class="alert alert-primary" markdown="1">
