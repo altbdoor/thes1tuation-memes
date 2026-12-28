@@ -61,7 +61,7 @@ jobs:
         if: steps.cache-gojekyll.outputs.cache-hit != 'true'
         run: |
           cd ./gojekyll-dev
-          go build -ldflags "-s -w" --output ../gojekyll .
+          go build -ldflags "-s -w" -o ../gojekyll .
         env:
           CGO_ENABLED: 0
 
