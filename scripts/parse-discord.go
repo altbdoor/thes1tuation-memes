@@ -31,7 +31,7 @@ func ParseDiscord(baseDir string) {
 	// read json data
 	// ========================================
 
-	rawDataPath := filepath.Join(baseDir, "./_data/discord.json")
+	rawDataPath := filepath.Join(baseDir, "./website/_data/discord.json")
 	rawBytes, _ := os.ReadFile(rawDataPath)
 
 	rawData := []RawDiscordData{}
@@ -112,7 +112,7 @@ func ParseDiscord(baseDir string) {
 	// write the data to files
 	// ========================================
 
-	jekyllDataPath := filepath.Join(baseDir, "./_data/discord-parsed.json")
+	jekyllDataPath := filepath.Join(baseDir, "./website/_data/discord-parsed.json")
 	jsonData, _ := json.MarshalIndent(orderedGroupData, "", "  ")
 	os.WriteFile(jekyllDataPath, jsonData, 0644)
 

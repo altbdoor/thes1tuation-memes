@@ -4,21 +4,6 @@ title: TheS1tuation memes
 # origin url
 url: https://altbdoor.github.io
 
-collections:
-  imgur:
-    output: true
-    sort_by: data_year
-  pages:
-    output: true
-
-# Build settings
-plugins:
-  - jekyll-paginate-v2
-
-# pagination
-pagination:
-  enabled: false
-
 # Exclude from processing.
 # The following items will not be processed, by default.
 # Any item listed under the `exclude:` key here will be automatically added to
@@ -47,19 +32,22 @@ exclude:
 
 permalink: pretty
 
+collections:
+  imgur:
+    output: true
+  pages:
+    output: true
+    permalink: /:path/
+
+# set collections as pages
 defaults:
   - scope:
       path: ""
       type: "pages"
     values:
       layout: "base"
-      permalink: /:path/
-      excerpt: ""
   - scope:
       path: "_imgur"
       type: "imgur"
     values:
       layout: "imgur"
-
-kramdown:
-  smart_quotes: ["apos", "apos", "quot", "quot"]

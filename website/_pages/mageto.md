@@ -4,9 +4,11 @@ description: |
   It's a pretty neat game.
 ---
 
-<a class="text-center d-block" href="https://i.imgur.com/6jPQiNB.png" target="_blank">
-  <img src="https://external-content.duckduckgo.com/iu/?u=https://i.imgur.com/6jPQiNB.png" width="300" class="img-fluid" />
-</a>
+<div class="text-center">
+  <a href="https://i.imgur.com/6jPQiNB.png" target="_blank">
+    <img src="https://external-content.duckduckgo.com/iu/?u=https://i.imgur.com/6jPQiNB.png" width="300" class="img-fluid" />
+  </a>
+</div>
 
 ### Complete pack
 

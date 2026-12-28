@@ -3,12 +3,12 @@
     "pretty": "prettier -wu --log-level warn \"**/*\""
   },
   "devDependencies": {
-    "@shopify/prettier-plugin-liquid": "^1.11.0",
-    "prettier": "^3.9.6"
+    "@shopify/prettier-plugin-liquid": "^1.11.8",
+    "prettier": "^3.10.3"
   },
   "engineStrict": true,
   "engines": {
-    "node": ">=24"
+    "node": ">=26"
   },
   "prettier": {
     "plugins": [

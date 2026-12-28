@@ -1,9 +1,12 @@
 ---
 layout: base
 title: Home
-description: |
+description: >
   Small archive of the memes I made for the very cool dude,
   [TheS1tuation](https://www.twitch.tv/situation/).
+
+# addresses root permalink issue in gojekyll
+permalink: /index.html
 ---
 
 <style>
@@ -27,17 +30,15 @@ description: |
 
 <div class="alert alert-info position-relative" markdown="1">
 
-Some of the memes are [NSFW](https://www.merriam-webster.com/dictionary/NSFW){: .alert-link} in nature. Please proceed at your own risk.
+Some of the memes are [NSFW](https://www.merriam-webster.com/dictionary/NSFW) in nature. Please proceed at your own risk.
 
-imgur album link is shadowbanned, [read more](./imgur-shadowban/){: .alert-link}.
+imgur album link is shadowbanned, [read more](./imgur-shadowban/).
 
 </div>
 
 <div class="position-relative d-inline-block" markdown="1">
-
-![partyhat]({{ site.baseurl }}/assets/partyhat.png){: .partyhat.d-none.z-2 width="64" height="64"}
-![ok]({{ site.baseurl }}/assets/ok.png){: .z-3.position-relative width="64" height="64"}
-
+  <img src="{{ site.baseurl }}/assets/partyhat.png" alt="partyhat" class="partyhat d-none z-2" width="64" height="64" />
+  <img src="{{ site.baseurl }}/assets/ok.png" alt="ok" class="position-relative z-3" width="64" height="64" />
 </div>
 
 <script type="module">

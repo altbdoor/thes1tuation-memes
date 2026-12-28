@@ -7,16 +7,16 @@ description: |
   {% include imgur-nav.html %}
 </div>
 
-{% assign all_tags = '' | split: '' %}
-{% for item in site.data['imgur-tags'] %}
-  {% for tag in item[1] %}
-    {% if tag != '' %}
-      {% assign all_tags = all_tags | push: tag %}
-    {% endif %}
-  {% endfor %}
-{% endfor %}
+{%- assign all_tags = '' | split: '' -%}
+{%- for item in site.data['imgur-tags'] -%}
+  {%- for tag in item[1] -%}
+    {%- if tag != '' -%}
+      {%- assign all_tags = all_tags | push: tag -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endfor -%}
 
-{% assign unique_tags = all_tags | uniq | sort %}
+{%- assign unique_tags = all_tags | uniq | sort -%}
 
 <div x-data="root">
   <div class="pb-3">

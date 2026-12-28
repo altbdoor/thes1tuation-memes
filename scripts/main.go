@@ -58,19 +58,15 @@ func main() {
 	var wg sync.WaitGroup
 
 	if *discordFlag {
-		wg.Add(1)
-		go func() {
-			defer wg.Done()
+		wg.Go(func() {
 			ParseDiscord(baseDir)
-		}()
+		})
 	}
 
 	if *imgurFlag {
-		wg.Add(1)
-		go func() {
-			defer wg.Done()
+		wg.Go(func() {
 			ParseImgur(baseDir)
-		}()
+		})
 	}
 
 	wg.Wait()

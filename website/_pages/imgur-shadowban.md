@@ -10,7 +10,7 @@ magomet2_info:
 
 <div class="alert alert-primary" markdown="1">
 
-tldr; memes are safe in [here](../imgur/){: .alert-link}, you can find the backups here:
+tldr; memes are safe in [here](../imgur/), you can find the backups here:
 
 1. [Images part 1 (55.2 MB)](https://f000.backblazeb2.com/file/thes1tuation-memes/magomet.zip)
 1. [Images part 2 ({{ page.magomet2_info.size }} MB)](https://f000.backblazeb2.com/file/thes1tuation-memes/magomet2.zip)
@@ -62,14 +62,15 @@ for a week or so.
 For what its worth, the [imgur status page](https://status.imgur.com/) has been
 "fixing" an issue since May 12.
 
-<!-- prettier-ignore-start -->
-> **Ongoing intermittent issues loading content**
->
-> We are working to address ongoing issues causing degraded performance across all platforms causing errors on apps, blank screens to appear, and generally wonky behavior.
->
-> &mdash; <https://status.imgur.com/incidents/0g0nq22f38yh>
-{: .blockquote.ps-3.border-start.border-4.border-success}
-<!-- prettier-ignore-end -->
+<blockquote markdown="1" class="blockquote ps-3 border-start border-4 border-success">
+
+**Ongoing intermittent issues loading content**
+
+We are working to address ongoing issues causing degraded performance across all platforms causing errors on apps, blank screens to appear, and generally wonky behavior.
+
+&mdash; <https://status.imgur.com/incidents/0g0nq22f38yh>
+
+</blockquote>
 
 ### Third failure, album is 404 for friends
 

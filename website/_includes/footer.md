@@ -7,7 +7,7 @@ https://talk.jekyllrb.com/t/rendering-markdown-inside-an-html-include/4186
 
 ---
 
-Generated with [Jekyll](https://jekyllrb.com/) at <time datetime="{{ 'now' | date_to_xmlschema }}">{{ 'now' | date_to_long_string }}</time>.
+Generated with [gojekyll](https://github.com/osteele/gojekyll) at <time datetime="{{ 'now' | date_to_xmlschema }}">{{ 'now' | date_to_long_string }}</time>.
 
 {% endcapture %}
 

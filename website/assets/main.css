@@ -19,15 +19,19 @@ audio {
   height: auto;
 }
 
+.alert a {
+  font-weight: 700;
+}
+
 .alert > *:last-child {
   margin-bottom: 0;
 }
 
-.highlighter-rouge .highlight {
-  margin-bottom: 0;
-}
-
-.highlighter-rouge > .highlight {
+.highlight {
   padding: 1rem;
   margin-bottom: 1rem;
+}
+
+.highlight > pre {
+  margin-bottom: 0;
 }

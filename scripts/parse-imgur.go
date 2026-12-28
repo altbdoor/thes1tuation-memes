@@ -105,7 +105,7 @@ func ParseImgur(baseDir string) {
 	// prepare the existing tags
 	// ========================================
 
-	tagsDataPath := filepath.Join(baseDir, "./_data/imgur-tags.yml")
+	tagsDataPath := filepath.Join(baseDir, "./website/_data/imgur-tags.yml")
 	tagsFile, _ := os.Open(tagsDataPath)
 	oldTagsMap := make(map[string][]string)
 
@@ -119,6 +119,10 @@ func ParseImgur(baseDir string) {
 		lineData := strings.Split(lineText, ": ")
 		tagsArray := strings.Trim(lineData[1], "[] ")
 		oldTagsMap[lineData[0]] = strings.Split(tagsArray, ", ")
+	}
+
+	if err := scanner.Err(); err != nil {
+		log.Fatalln("error reading tags", err)
 	}
 
 	tagsFile.Close()
@@ -225,8 +229,8 @@ func ParseImgur(baseDir string) {
 	// write the data to files
 	// ========================================
 
-	jekyllDataPath := filepath.Join(baseDir, "./_data/imgur-parsed.json")
-	assetDataPath := filepath.Join(baseDir, "./assets/imgur.json")
+	jekyllDataPath := filepath.Join(baseDir, "./website/_data/imgur-parsed.json")
+	assetDataPath := filepath.Join(baseDir, "./website/assets/imgur.json")
 
 	jsonData, _ := json.MarshalIndent(orderedGroupData, "", "  ")
 	os.WriteFile(jekyllDataPath, jsonData, 0644)
@@ -238,7 +242,7 @@ func ParseImgur(baseDir string) {
 	// writing the jekyll md files
 	// ========================================
 
-	collectionsDir := filepath.Join(baseDir, "./_imgur/")
+	collectionsDir := filepath.Join(baseDir, "./website/_imgur/")
 	mdFiles, _ := os.ReadDir(collectionsDir)
 
 	for _, file := range mdFiles {

@@ -1,13 +1,9 @@
-_site
-.sass-cache
-.jekyll-cache
-.jekyll-metadata
-vendor
+website/_site
 
-_data/*-parsed.json
-assets/imgur.json
-_imgur/*.md
+website/_data/*-parsed.json
+website/_imgur/*.md
 
 node_modules
-assets/audio/
-assets/video/
+website/assets/imgur.json
+website/assets/audio/
+website/assets/video/
