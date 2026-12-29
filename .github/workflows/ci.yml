@@ -39,32 +39,6 @@ jobs:
         env:
           IMGUR_CLIENT_ID: ${{ secrets.IMGUR_CLIENT_ID }}
 
-      - uses: actions/checkout@v7
-        with:
-          repository: altbdoor/gojekyll
-          ref: dev
-          path: gojekyll-dev
-
-      - name: Get gojekyll commit
-        id: fork-commit
-        run: |
-          cd ./gojekyll-dev
-          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
-
-      - uses: actions/cache@v6
-        id: cache-gojekyll
-        with:
-          path: gojekyll
-          key: gojekyll-${{ steps.fork-commit.outputs.sha }}
-
-      - name: Build gojekyll
-        if: steps.cache-gojekyll.outputs.cache-hit != 'true'
-        run: |
-          cd ./gojekyll-dev
-          go build -ldflags "-s -w" -o ../gojekyll .
-        env:
-          CGO_ENABLED: 0
-
       - uses: actions/configure-pages@v6
         id: pages
 
@@ -77,6 +51,8 @@ jobs:
           echo "(i) JEKYLL_URL = $JEKYLL_URL"
           echo "(i) JEKYLL_BASEURL = $JEKYLL_BASEURL"
 
+          curl -OL https://github.com/altbdoor/gojekyll/releases/latest/download/gojekyll-linux-amd64.tgz
+          tar xzf gojekyll-linux-amd64.tgz
           ./gojekyll --version
           ./gojekyll build --source website --destination _site --baseurl "$JEKYLL_BASEURL"
 
