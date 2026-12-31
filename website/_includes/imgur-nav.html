@@ -1,26 +1,14 @@
 <div class="d-flex gap-2 flex-wrap">
-  {% for col in site.imgur %}
+  {% for col in site.imgur reversed %}
     <a
       href="{{ site.baseurl }}{{ col.url }}"
       class="btn {% if page.url == col.url %}btn-primary{% else %}btn-secondary{% endif %}"
     >
       Year {{ col.slug }}
 
-      {% comment %}
-        manually parse the content within the markdown files in order to pull
-        the data count... because gojekyll doesn't parse all of the frontmatter
-      {% endcomment %}
-
-      {%- assign content = col.content | strip_html | newline_to_br | split: '<br />' -%}
-      {%- for item in content -%}
-        {%- assign keyval = item | split: ': ' -%}
-
-        {%- if keyval[0] == 'data_count' -%}
-          <span class="badge rounded-pill text-bg-info">
-            {{ keyval[1] }}
-          </span>
-        {%- endif -%}
-      {%- endfor -%}
+      <span class="badge rounded-pill text-bg-info">
+        {% include get-page-data.html content=col.content key="data_count" %}
+      </span>
     </a>
   {% endfor %}
 

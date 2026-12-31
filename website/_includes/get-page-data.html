@@ -1,0 +1,13 @@
+{% comment %}
+  manually parse the content within the markdown files in order to pull the
+  data... because gojekyll doesn't parse all of the frontmatter
+{% endcomment %}
+
+{%- assign content = include.content | strip_html | newline_to_br | split: '<br />' -%}
+{%- for item in content -%}
+  {%- assign keyval = item | split: ': ' -%}
+
+  {%- if keyval[0] == include.key -%}
+    {{ keyval[1] }}
+  {%- endif -%}
+{%- endfor -%}

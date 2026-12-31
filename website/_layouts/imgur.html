@@ -9,8 +9,12 @@ description: |
   {% include imgur-nav.html %}
 </div>
 
-{% if page.data_year != null %}
-  {% assign filter_groups = site.data['imgur-parsed'] | where_exp: 'group', 'group.name contains page.data_year' %}
+{%- capture page_year -%}
+{%- include get-page-data.html content=page.content key="data_year" -%}
+{%- endcapture -%}
+
+{% if page_year != null %}
+  {% assign filter_groups = site.data['imgur-parsed'] | where_exp: 'group', 'group.name contains page_year' %}
 {% else %}
   {% assign filter_groups = site.data['imgur-parsed'] %}
 {% endif %}
@@ -20,7 +24,7 @@ description: |
 {% for group in filter_groups %}
   <div data-search-group>
     <h4 class="{% if forloop.index0 != 0 %}mt-4{% endif %}" id="{{ group.name | slugify }}">
-      {% if page.data_year != null %}
+      {% if page_year != null %}
         <a class="text-decoration-none" href="#{{ group.name | slugify }}">
           <i class="bi bi-paperclip"></i>
         </a>
